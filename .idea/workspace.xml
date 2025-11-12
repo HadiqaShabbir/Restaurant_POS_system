@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0347b1c9-153c-477e-b0c6-576da9031e0f" name="Changes" comment="">
+    <list default="true" id="0347b1c9-153c-477e-b0c6-576da9031e0f" name="Changes" comment="updated main.py">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
@@ -90,6 +90,19 @@
       <option name="presentableId" value="Default" />
       <updated>1731133910598</updated>
     </task>
+    <task id="LOCAL-00001" summary="updated main.py">
+      <option name="closed" value="true" />
+      <created>1762537380337</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1762537380337</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="updated main.py" />
+    <option name="LAST_COMMIT_MESSAGE" value="updated main.py" />
   </component>
 </project>
