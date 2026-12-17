@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+pos_sales.db
+receipts/
+*.csv
