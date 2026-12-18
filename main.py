@@ -17,7 +17,7 @@ except ImportError:  # Pillow is optional
     Image = None
 
 
-# ---------------------------------------------------------------- Settings
+# -- Settings --
 APP_NAME = "BBQ Blaze POS"
 APP_DIR = Path(__file__).resolve().parent
 DB_PATH = APP_DIR / "pos_sales.db"
@@ -108,7 +108,7 @@ def percent_of(cents, percent):
     return int(cents * percent / 100 + 0.5)
 
 
-# ---------------------------------------------------------------- Logic
+# -- Logic --
 class Cart:
     """The current order. Contains no UI code, so it is easy to test."""
 
@@ -226,7 +226,7 @@ def build_receipt(order_id, date, cart, method, paid):
     return "\n".join(lines)
 
 
-# ---------------------------------------------------------------- UI helpers
+# -- UI helpers --
 class FlatButton(tk.Label):
     """A flat coloured button. tk.Button ignores colours on macOS."""
 
@@ -266,7 +266,7 @@ def load_image(filename):
         return None
 
 
-# ---------------------------------------------------------------- Application
+# -- Application --
 class BBQPOS:
     def __init__(self, root, db=None):
         self.root = root
@@ -295,7 +295,7 @@ class BBQPOS:
         self._bind_keys()
         self.refresh_cart()
 
-    # ----- layout
+    # -- layout --
     def _build_header(self):
         header = tk.Frame(self.root, bg=DARK, padx=16, pady=10)
         header.pack(fill="x")
@@ -460,7 +460,7 @@ class BBQPOS:
             up = event.num == 4 or event.delta > 0
             self.canvas.yview_scroll(-1 if up else 1, "units")
 
-    # ----- menu actions
+    # -- menu actions --
     def set_category(self, category):
         self.category = category
         for name, tab in self.tabs.items():
@@ -482,7 +482,7 @@ class BBQPOS:
                                   padx=5, pady=5, sticky="nsew")
         self.canvas.yview_moveto(0)
 
-    # ----- order actions
+    # -- order actions --
     def add(self, name):
         self.cart.change(name, 1)
         self.refresh_cart(select=name)
@@ -533,7 +533,7 @@ class BBQPOS:
             label.config(text=sign + money(totals[key]))
         self.pay_button.config(text=f"Charge {money(totals['total'])}  (F12)")
 
-    # ----- payment
+    # -- payment --
     def open_payment(self):
         if not self.cart.items:
             messagebox.showwarning("Empty order", "Add at least one item first.")
@@ -620,7 +620,7 @@ class BBQPOS:
         text.config(state="disabled")
         text.pack(fill="y", expand=True)
 
-    # ----- reports
+    # -- reports --
     def show_history(self):
         win = self._dialog("Sales history", "560x440")
         count, revenue, best = self.db.today_summary()
